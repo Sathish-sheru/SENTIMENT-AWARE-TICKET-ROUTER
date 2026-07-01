@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+scikit-learn
+pandas
+numpy
+joblib
+mlflow
+torch
+transformers
+nltk
+nannyml
+pydantic
+python-multipart

@@ -1,0 +1,10 @@
+INFO:root:am facing issue with billing how to contact with you its very emergency one | 3 | 0.0
+INFO:root:am facing issue with billing how to contact with you its very emergency one | Critical | 0.0
+INFO:root:am facing issue with billing how to contact with you | Low | 0.0
+INFO:root:am facing issue with billing how to contact with you i need help with you | Low | 0.0023424625396728516
+BERT | am unable to reach your site can you help me with that | Low | 1.1038968563079834
+SVM | i facing billing issue can you help me with that its very emergency one | Critical | 0.0
+SVM | am facing billing issue | Critical | 0.0
+SVM | am facing network issue how to connect with you | Critical | 0.0
+SVM | am having issue with billing how to resolve this issue | Low | 0.0
+SVM | facing issue with billing how to pay bill | Low | 0.0021996498107910156

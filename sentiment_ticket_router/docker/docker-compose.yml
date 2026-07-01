@@ -1,0 +1,52 @@
+services:
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.1.0
+
+    container_name: mlflow_server
+
+    command: >
+      sh -c "
+      mkdir -p /shared/mlruns &&
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////shared/mlflow.db
+      --default-artifact-root /shared/mlruns
+      "
+
+    ports:
+      - "5000:5000"
+
+    volumes:
+      - ../shared_mlflow:/shared
+
+    restart: always
+
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+
+    container_name: ticket_router_api
+
+    command: >
+      uvicorn api.app:app
+      --host 0.0.0.0
+      --port 8000
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - mlflow
+
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+
+    volumes:
+      - ..:/sentiment_ticket_router
+      - ../shared_mlflow:/shared
+
+    restart: always
